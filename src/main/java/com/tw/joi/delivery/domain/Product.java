@@ -15,5 +15,12 @@ public abstract class Product {
     protected String productId;
     protected String productName;
     protected BigDecimal mrp;
+    protected String category;
+    protected Integer quantity;
 
+    public Product(String productId, String productName, BigDecimal mrp) {
+        this.productId = productId;
+        this.productName = productName;
+        this.mrp = mrp;
+    }
 }

@@ -1,9 +1,7 @@
 package com.tw.joi.delivery.seedData;
 
-import com.tw.joi.delivery.domain.Cart;
-import com.tw.joi.delivery.domain.GroceryProduct;
-import com.tw.joi.delivery.domain.GroceryStore;
-import com.tw.joi.delivery.domain.User;
+import com.tw.joi.delivery.domain.*;
+
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
@@ -12,8 +10,10 @@ import java.util.Random;
 
 public class SeedData {
 
-    public static GroceryStore store101 = SeedData.createStore("Fresh Picks", "store101");
-    public static GroceryStore store102 = SeedData.createStore("Natural Choice", "store102");
+    public static GroceryStore store101 = SeedData.createGroceryStore("Fresh Picks", "store101");
+    public static GroceryStore store102 = SeedData.createGroceryStore("Natural Choice", "store102");
+    public static ElectronicStore electronicStore103 = SeedData.createElectronicStore("Electronics Hub", "store103");
+    public static HouseHoldStore houseHoldStore104 = SeedData.createHouseHoldStore("Home Essentials", "store104");
 
     public static User user101= SeedData.createUser("user101", "John", "Doe");
 
@@ -26,6 +26,19 @@ public class SeedData {
                       createGroceryProduct("Spinach", "product102", store101),
                       createGroceryProduct("Crackers", "product103", store101));
 
+
+    public static List<ElectronicProduct> ElectronicProducts =
+            Arrays.asList(createElectronicProduct("TV", "product104", electronicStore103),
+                    createElectronicProduct("Washing machine", "product105", electronicStore103),
+                    createElectronicProduct("Iron", "product106", electronicStore103));
+
+
+    public static List<HouseHoldProduct> HouseHoldProducts =
+            Arrays.asList(createHouseHoldProduct("Sofa", "product107", houseHoldStore104),
+                    createHouseHoldProduct("Bed", "product108", houseHoldStore104),
+                    createHouseHoldProduct("Door", "product109", houseHoldStore104));
+
+
     public static List<User> users = Arrays.asList(user101);
 
     public static Cart createCartForUser(String userId, String firstName, String lastName,
@@ -37,12 +50,28 @@ public class SeedData {
             .build();
     }
 
-    public static GroceryStore createStore(String outletName, String storeId) {
+    public static GroceryStore createGroceryStore(String outletName, String storeId) {
         return GroceryStore.builder()
             .name(outletName)
             .outletId(storeId)
             .build();
     }
+
+    public static ElectronicStore createElectronicStore(String outletName, String storeId) {
+        return ElectronicStore.builder()
+                .name(outletName)
+                .outletId(storeId)
+                .build();
+    }
+
+    public static HouseHoldStore createHouseHoldStore(String outletName, String storeId) {
+        return HouseHoldStore.builder()
+                .name(outletName)
+                .outletId(storeId)
+                .build();
+    }
+
+
 
     public static User createUser(String userId, String firstName, String lastName) {
         return User.builder()
@@ -70,6 +99,32 @@ public class SeedData {
             .threshold(10)
             .availableStock(30)
             .build();
+    }
+
+    private static ElectronicProduct createElectronicProduct(String productName,
+                                                       String productId, ElectronicStore store) {
+        return ElectronicProduct.builder()
+                .productName(productName)
+                .productId(productId)
+                .mrp(BigDecimal.valueOf(10.5))
+                .weight(BigDecimal.valueOf(500.00))
+                .store(store)
+                .threshold(10)
+                .availableStock(30)
+                .build();
+    }
+
+    private static HouseHoldProduct createHouseHoldProduct(String productName,
+                                                       String productId, HouseHoldStore store) {
+        return HouseHoldProduct.builder()
+                .productName(productName)
+                .productId(productId)
+                .mrp(BigDecimal.valueOf(10.5))
+                .weight(BigDecimal.valueOf(500.00))
+                .store(store)
+                .threshold(10)
+                .availableStock(30)
+                .build();
     }
 
 }
